@@ -32,10 +32,13 @@ for model in sorted(models, key=lambda m: m["id"]):
     wafer = model["wafer"]
     features = wafer["capabilities"]
     efforts = (features.get("reasoning_effort") or {}).get("efforts") or []
+    default = (features.get("reasoning_effort") or {}).get("default")
+    chat = features.get("chat_completions") or {}
     card = wafer.get("pricing") or {}
     print(model["id"])
     print("  context %s tokens, tools %s, images %s" % (
         format(wafer["context_length"], ","), "yes" if features.get("tools") else "no", "yes" if features.get("vision") else "no"))
-    print("  reasoning efforts: %s" % (", ".join(efforts) or "not listed"))
+    print("  JSON schema replies %s" % ("yes" if chat.get("json_schema") else "no"))
+    print("  reasoning efforts: %s (default: %s)" % (", ".join(efforts) or "not listed", default or "not listed"))
     print("  per million tokens: input %s, cached input %s, output %s" % (
         money(dollars(card, "input")), money(dollars(card, "cache_read")), money(dollars(card, "output"))))
