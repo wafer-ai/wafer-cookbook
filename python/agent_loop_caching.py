@@ -15,6 +15,10 @@ reports 0.
 To keep the hits coming, do not change the system prompt or the order of the tools between
 steps, and add new messages at the end.
 
+The last request asks for the answer as JSON with `response_format`. The tools stay on it, so
+it starts with the same tokens as the steps before it and can read them from the cache. With
+`response_format` set, the reply is the JSON and not another tool call.
+
 Run:
     pip install openai
     export WAFER_API_KEY="<YOUR_WAFER_API_KEY>"
@@ -104,3 +108,16 @@ else:
     raise SystemExit("the model was still calling tools after 8 steps")
 
 print("%d steps, %d prompt tokens, %d from the cache" % (steps, prompt_total, cached_total))
+
+# The answer again, as JSON. `messages` ends at the last tool result: the sentence printed above was never added.
+# The tools are kept so this request starts with the same tokens as the steps above.
+ANSWER = {"type": "object", "properties": {"carrier_name": {"type": "string"}, "last_seen_city": {"type": "string"}},
+          "required": ["carrier_name", "last_seen_city"], "additionalProperties": False}
+final = client.chat.completions.create(
+    model=MODEL, messages=messages, tools=TOOLS, max_tokens=2048,
+    response_format={"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": ANSWER}})
+usage = final.usage
+cached = usage.prompt_tokens_details.cached_tokens if usage.prompt_tokens_details else 0
+print("as JSON: %d prompt tokens, %d from the cache" % (usage.prompt_tokens, cached))
+answer = json.loads(final.choices[0].message.content)
+print("carrier: %s | last seen: %s" % (answer["carrier_name"], answer["last_seen_city"]))

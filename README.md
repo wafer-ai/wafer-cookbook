@@ -48,7 +48,7 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `python/tools_then_structured_output.py`: tool calls first, then a reply that follows a JSON Schema
 - `python/reasoning.py`: set the reasoning effort, read the reasoning, count its tokens
 - `python/prompt_caching.py`: automatic prompt caching, and what it saves on each request
-- `python/agent_loop_caching.py`: prompt caching across the steps of a tool-calling agent loop
+- `python/agent_loop_caching.py`: prompt caching across the steps of a tool-calling agent loop, ending with the answer as JSON
 - `python/vision.py`: send an image to a model that takes one
 - `python/concurrent_requests.py`: a batch job with a cap on how many requests run together
 - `python/errors_and_retries.py`: which errors to retry, and where the request ID is

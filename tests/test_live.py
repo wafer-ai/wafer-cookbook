@@ -34,7 +34,9 @@ EXPECT = {
     "python/agent_loop_caching.py": r"without the tool list the first request is \d+ prompt tokens\n"
                                     r"step 1: \d+ prompt tokens, \d+ from the cache\n[\s\S]*tool call: lookup_carrier\([\s\S]*"
                                     r"step [2-6]: \d+ prompt tokens, [1-9]\d* from the cache[\s\S]*Northline[\s\S]*"
-                                    r"\d steps, \d+ prompt tokens, [1-9]\d* from the cache",
+                                    r"\d steps, \d+ prompt tokens, [1-9]\d* from the cache\n"
+                                    r"as JSON: \d+ prompt tokens, \d+ from the cache\n"
+                                    r"carrier: Northline \| last seen: Lyon\n",
     "python/vision.py": r"(?i)left[\s\S]*red[\s\S]*blue|red[\s\S]*left[\s\S]*blue",
     "python/concurrent_requests.py": r"positive +Arrived two days early[\s\S]*negative +The box was crushed[\s\S]*12 requests, \d+ tokens in, \d+ tokens out",
     "python/errors_and_retries.py": r"(?i)ok: ready \(request id [0-9a-f-]{8,}\)\nstatus 404, code model_not_found, request id [0-9a-f-]{8,}",
