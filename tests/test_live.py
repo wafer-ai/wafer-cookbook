@@ -40,6 +40,11 @@ EXPECT = {
     "frameworks/openai_agents_sdk.py": r"18",
     "frameworks/dspy_signature.py": r"category: delivery, urgent: True",
     "frameworks/instructor_extract.py": r"company: Northwind Traders, amount: 482\.50, items: 2",
+    "frameworks/langgraph_agent.py": r"tool call: get_weather\(\{'city': 'Paris'\}\) -> 18C and sunny in Paris\n[\s\S]*18",
+    "frameworks/smolagents_agent.py": r"18",
+    "frameworks/haystack_agent.py": r"tool call: get_weather\(\{'city': 'Paris'\}\) -> 18C and sunny in Paris\n[\s\S]*18",
+    "frameworks/ag2_agent.py": r"18",
+    "frameworks/agno_agent.py": r"18",
     "typescript/quickstart.ts": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/streaming.ts": r"10[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/tool-calling.ts": r"tool call: get_weather\([\s\S]*tool call: get_weather\([\s\S]*18[\s\S]*24|tool call: get_weather\([\s\S]*24[\s\S]*18",
@@ -51,6 +56,9 @@ EXPECT = {
     "curl/list-models.sh": r"All model IDs:[\s\S]*GLM-5\.3[\s\S]*Models that take tool calls[\s\S]*Kimi-K3\.1-Pro[\s\S]*Models that take images",
 }
 NOT_RUN = {"coding-agents/claude-code.sh", "coding-agents/codex-wafer.config.toml", "coding-agents/opencode.sh"}
+# Haystack and Agno send usage telemetry unless these are set. The examples leave each library as it ships;
+# the runs here switch the telemetry off.
+QUIET = {"HAYSTACK_TELEMETRY_ENABLED": "False", "AGNO_TELEMETRY": "false"}
 
 
 def command(path):
@@ -63,7 +71,7 @@ def command(path):
 
 def run(path):
     cwd = os.path.join(ROOT, "typescript") if path.endswith(".ts") else ROOT
-    done = subprocess.run(command(path), cwd=cwd, capture_output=True, text=True, timeout=600)
+    done = subprocess.run(command(path), cwd=cwd, capture_output=True, text=True, timeout=600, env=dict(os.environ, **QUIET))
     return done.returncode, done.stdout, done.stderr
 
 

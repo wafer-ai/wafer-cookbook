@@ -63,6 +63,11 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `frameworks/openai_agents_sdk.py`: an OpenAI Agents SDK agent that calls a tool
 - `frameworks/dspy_signature.py`: a DSPy signature with typed output fields
 - `frameworks/instructor_extract.py`: Instructor, a Pydantic model filled from text
+- `frameworks/langgraph_agent.py`: a LangGraph graph that loops between the model and a tool
+- `frameworks/smolagents_agent.py`: a smolagents `ToolCallingAgent`
+- `frameworks/haystack_agent.py`: a Haystack `Agent` with a tool
+- `frameworks/ag2_agent.py`: an AG2 agent that calls a tool
+- `frameworks/agno_agent.py`: an Agno agent that calls a tool
 
 ### TypeScript
 
