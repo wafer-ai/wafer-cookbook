@@ -53,6 +53,7 @@ EXPECT = {
     "frameworks/crewai_crew.py": r"18",
     "typescript/quickstart.ts": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/streaming.ts": r"10[\s\S]*tokens: \d+ in, \d+ out",
+    "typescript/fetch-streaming.ts": r"10[\s\S]*request id: [0-9a-f-]{8,}\ntokens: \d+ in, \d+ out",
     "typescript/tool-calling.ts": r"tool call: get_weather\([\s\S]*tool call: get_weather\([\s\S]*18[\s\S]*24|tool call: get_weather\([\s\S]*24[\s\S]*18",
     "typescript/structured-output.ts": r"company: Northwind Traders, amount: 482\.50, items: 2",
     "typescript/vercel-ai-sdk.ts": r"(?i)ready[\s\S]*18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",

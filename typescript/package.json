@@ -6,6 +6,7 @@
   "scripts": {
     "quickstart": "tsx quickstart.ts",
     "streaming": "tsx streaming.ts",
+    "fetch-streaming": "tsx fetch-streaming.ts",
     "tool-calling": "tsx tool-calling.ts",
     "structured-output": "tsx structured-output.ts",
     "vercel-ai-sdk": "tsx vercel-ai-sdk.ts",
