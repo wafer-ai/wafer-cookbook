@@ -30,7 +30,8 @@ EXPECT = {
     "python/vision.py": r"(?i)left[\s\S]*red[\s\S]*blue|red[\s\S]*left[\s\S]*blue",
     "python/concurrent_requests.py": r"positive +Arrived two days early[\s\S]*negative +The box was crushed[\s\S]*12 requests, \d+ tokens in, \d+ tokens out",
     "python/errors_and_retries.py": r"(?i)ok: ready \(request id [0-9a-f-]{8,}\)\nstatus 404, code model_not_found, request id [0-9a-f-]{8,}",
-    "python/list_models.py": r"GLM-5\.3\n  context [\d,]+ tokens, tools yes, images (yes|no)\n  reasoning efforts: .+\n  per million tokens: input \$[\d.]+, cached input \$[\d.]+, output \$[\d.]+",
+    "python/list_models.py": r"GLM-5\.3\n  context [\d,]+ tokens, tools yes, images (yes|no)\n  JSON schema replies (yes|no)\n"
+                             r"  reasoning efforts: .+ \(default: .+\)\n  per million tokens: input \$[\d.]+, cached input \$[\d.]+, output \$[\d.]+",
     "python/anthropic_sdk.py": r"\w[\s\S]*tokens: \d+ in, \d+ out, stop reason end_turn",
     "python/responses_api.py": r"(?i)saturn[\s\S]*tokens: \d+ in, \d+ out",
     "frameworks/langchain_chat.py": r"(?i)ready[\s\S]*tool call: get_weather\(\{'city': 'Paris'\}\) -> 18C and sunny in Paris",
