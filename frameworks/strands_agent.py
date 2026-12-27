@@ -13,7 +13,7 @@ import os
 from strands import Agent, tool
 from strands.models.openai import OpenAIModel
 
-MODEL = "Kimi-K3.1-Pro"
+MODEL = "DeepSeek-V4.1-Flash"
 
 
 @tool
@@ -25,9 +25,6 @@ def get_weather(city: str) -> str:
 model = OpenAIModel(
     client_args={"api_key": os.environ["WAFER_API_KEY"], "base_url": "https://pass.wafer.ai/v1"},
     model_id=MODEL,
-    # This model reasons before it answers unless told not to. "none" asks for the answer
-    # straight away. Leave it out to use the model's default.
-    params={"reasoning_effort": "none"},
 )
 
 agent = Agent(

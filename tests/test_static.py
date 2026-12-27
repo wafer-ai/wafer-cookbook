@@ -84,6 +84,18 @@ class StaticTest(unittest.TestCase):
             for model in sorted(set(MODEL_ID.findall(text))):
                 self.assertIn(model, live, "%s names %s, which %s does not list" % (path, model, MODELS_URL))
 
+    def test_an_agent_given_tools_is_never_given_a_reasoning_effort(self):
+        # AGENTS.md: "Leave `reasoning_effort` out of a request that should call a tool". A framework's model object
+        # serves every request the agent makes, tool turns included, and a guide's code blocks share one model object.
+        tools = re.compile(r"@tool\b|\btools\s*[=:]|function_tool|\btool\(")
+        for path in [e for e in examples() if e.startswith("frameworks/")] + guides():
+            with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+                text = f.read()
+            code = "\n".join(re.findall(r"^```[a-z]+\n(.*?)^```", text, re.M | re.S)) if path.endswith(".md") else text
+            if tools.search(code):
+                with self.subTest(path=path):
+                    self.assertNotIn("reasoning_effort", code)
+
     def test_the_readme_and_the_agent_guide_name_every_guide(self):
         for document in ("README.md", "AGENTS.md"):
             for path in guides():

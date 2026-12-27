@@ -38,15 +38,14 @@ from strands.models.openai import OpenAIModel
 
 model = OpenAIModel(
     client_args={"api_key": os.environ["WAFER_API_KEY"], "base_url": "https://pass.wafer.ai/v1"},
-    model_id="Kimi-K3.1-Pro",
-    params={"reasoning_effort": "none"},
+    model_id="DeepSeek-V4.1-Flash",
 )
 
 agent = Agent(model=model)
 agent("Explain tool calling in one sentence.")
 ```
 
-`Kimi-K3.1-Pro` reasons before it answers unless told not to. `"reasoning_effort": "none"` asks for the answer straight away. Leave `params` out to use the model's default.
+Any model ID from the list works here. With a model that reasons before it answers, such as `Kimi-K3.1-Pro`, the agent runs the same way and Strands logs a warning that it does not carry reasoning content into the next turn of a Chat Completions conversation.
 
 ## Tools
 
@@ -126,7 +125,7 @@ For other model settings, see the Strands [OpenAI provider guide](https://strand
 
 Run against the live API on 2026-12-27:
 
-- Python, `strands-agents` 1.71.0: the agent, the tool call and streaming above, on `Kimi-K3.1-Pro`.
+- Python, `strands-agents` 1.71.0: the agent, the tool call and streaming above, on `DeepSeek-V4.1-Flash`. The tool call also ran on `Kimi-K3.1-Pro`, with the warning described above.
 - TypeScript, `@strands-agents/sdk` 1.30.0 with `openai` 6.49.0: the tool call above, on `GLM-5.3-Flash`.
 
 ## Links
