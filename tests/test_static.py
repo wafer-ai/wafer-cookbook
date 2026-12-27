@@ -33,6 +33,13 @@ def examples():
     return found
 
 
+def guides():
+    folder = os.path.join(ROOT, "guides")
+    if not os.path.isdir(folder):
+        return []
+    return ["guides/" + name for name in sorted(os.listdir(folder)) if name.endswith(".md")]
+
+
 def documents():
     return ["README.md", "AGENTS.md"] + examples()
 
@@ -66,6 +73,21 @@ class StaticTest(unittest.TestCase):
         for path in documents():
             for model in sorted(set(MODEL_ID.findall(read(path)))):
                 self.assertIn(model, live, "%s names %s, which %s does not list" % (path, model, MODELS_URL))
+
+    def test_every_guide_names_the_base_url_the_key_variable_and_only_models_wafer_lists_today(self):
+        live = live_model_ids()
+        self.assertTrue(guides(), "there is no guide in guides/")
+        for path in guides():
+            text = read(path)
+            self.assertIn("https://pass.wafer.ai/v1", text, path)
+            self.assertIn("WAFER_API_KEY", text, path)
+            for model in sorted(set(MODEL_ID.findall(text))):
+                self.assertIn(model, live, "%s names %s, which %s does not list" % (path, model, MODELS_URL))
+
+    def test_the_readme_and_the_agent_guide_name_every_guide(self):
+        for document in ("README.md", "AGENTS.md"):
+            for path in guides():
+                self.assertIn("`%s`" % path, read(document), document)
 
     def test_each_runnable_example_pins_one_model_on_a_model_line(self):
         for path in examples():

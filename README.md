@@ -108,6 +108,10 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `coding-agents/aider.sh`: Aider, through its OpenAI-compatible settings
 - `coding-agents/qwen-code.sh`: the environment variables that run Qwen Code on Wafer models
 
+### Guides
+
+- `guides/strands-agents.md`: Wafer with Strands Agents, in Python and TypeScript
+
 ## Run them
 
 ```bash

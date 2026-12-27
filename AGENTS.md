@@ -57,6 +57,10 @@ Running a coding agent on Wafer models:
 
 - `coding-agents/claude-code.sh`, `coding-agents/codex-wafer.config.toml`, `coding-agents/opencode.sh`, `coding-agents/aider.sh`, `coding-agents/qwen-code.sh`
 
+Setup guides for one tool, with code that was run:
+
+- `guides/strands-agents.md` (Strands Agents, Python and TypeScript)
+
 ## Choosing a model
 
 - Every model in the list takes the same request shape. To use another one, change the `MODEL` line.
