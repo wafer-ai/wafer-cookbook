@@ -12,7 +12,7 @@ import unittest
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOLDERS = ("python", "frameworks", "typescript", "curl", "ruby", "coding-agents")
+FOLDERS = ("python", "frameworks", "typescript", "curl", "ruby", "go", "coding-agents")
 NOT_EXAMPLES = {"requirements.txt", "requirements-crewai.txt", "package.json", "package-lock.json", "tsconfig.json"}
 MODELS_URL = "https://pass.wafer.ai/v1/models"
 MODEL_ID = re.compile(r"\b(?:GLM|Kimi|DeepSeek|Qwen)[0-9.]*-[A-Za-z0-9.-]*[A-Za-z0-9]")
@@ -71,7 +71,7 @@ class StaticTest(unittest.TestCase):
         for path in examples():
             if path.startswith("coding-agents/") or path in NEEDS_NO_KEY:
                 continue
-            self.assertEqual(len(re.findall(r"^(?:const )?MODEL ?= ?\"[^\"]+\"", read(path), re.M)), 1, path)
+            self.assertEqual(len(re.findall(r"^(?:const )?(?:MODEL|model) ?= ?\"[^\"]+\"", read(path), re.M)), 1, path)
 
     def test_the_readme_and_the_agent_guide_list_every_example_and_nothing_else(self):
         for document in ("README.md", "AGENTS.md"):

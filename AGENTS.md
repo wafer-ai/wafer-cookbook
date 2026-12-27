@@ -49,6 +49,10 @@ Ruby, standard library only:
 
 - `ruby/quickstart.rb`, `ruby/streaming.rb`
 
+Go, standard library only:
+
+- `go/quickstart.go`, `go/streaming.go`
+
 Running a coding agent on Wafer models:
 
 - `coding-agents/claude-code.sh`, `coding-agents/codex-wafer.config.toml`, `coding-agents/opencode.sh`, `coding-agents/aider.sh`, `coding-agents/qwen-code.sh`

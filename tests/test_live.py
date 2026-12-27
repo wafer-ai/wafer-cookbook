@@ -64,6 +64,8 @@ EXPECT = {
     "typescript/mastra-agent.ts": r"18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",
     "ruby/quickstart.rb": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
     "ruby/streaming.rb": r"10[\s\S]*tokens: \d+ in, \d+ out",
+    "go/quickstart.go": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
+    "go/streaming.go": r"10[\s\S]*tokens: \d+ in, \d+ out",
     "curl/quickstart.sh": r'(?i)"content": ?"ready',
     "curl/streaming.sh": r'"usage": ?\{"prompt_tokens": ?\d+[\s\S]*data: \[DONE\]',
     "curl/messages.sh": r'"type": ?"message"[\s\S]*"stop_reason": ?"end_turn"',
@@ -86,6 +88,8 @@ def command(path):
         return [TSX, os.path.basename(path)]
     if path.endswith(".rb"):
         return ["ruby", path]
+    if path.endswith(".go"):
+        return ["go", "run", path]
     return ["bash", path]
 
 

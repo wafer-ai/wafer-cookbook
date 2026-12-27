@@ -24,6 +24,10 @@ jobs:
         run: python -m compileall -q python frameworks tests
       - name: Ruby examples parse
         run: for f in ruby/*.rb; do ruby -c "$f"; done
+      - name: Go examples are formatted and pass vet
+        run: |
+          test -z "$(gofmt -l go)"
+          for f in go/*.go; do go vet "$f"; done
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

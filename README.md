@@ -94,6 +94,11 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `ruby/quickstart.rb`: a first request with the standard library, no gem
 - `ruby/streaming.rb`: a streamed reply read as server-sent events, then the usage
 
+### Go
+
+- `go/quickstart.go`: a first request with the standard library, no module
+- `go/streaming.go`: a streamed reply read as server-sent events, then the usage
+
 ### Coding agents on Wafer models
 
 - `coding-agents/claude-code.sh`: the environment variables that run Claude Code on Wafer models
@@ -127,6 +132,9 @@ bash curl/quickstart.sh
 
 # Ruby (standard library only)
 ruby ruby/quickstart.rb
+
+# Go (standard library only)
+go run go/quickstart.go
 ```
 
 ## For coding agents
@@ -139,7 +147,7 @@ ruby ruby/quickstart.rb
 
 ## How these are checked
 
-- Every example was run against the live API on December 27, 2026, with the package versions in `python/requirements.txt`, `frameworks/requirements.txt`, `frameworks/requirements-crewai.txt` and `typescript/package.json`. The Ruby examples use only the standard library and were run with Ruby 2.6. `tests/test_live.py` runs them all again with a key.
+- Every example was run against the live API on December 27, 2026, with the package versions in `python/requirements.txt`, `frameworks/requirements.txt`, `frameworks/requirements-crewai.txt` and `typescript/package.json`. The Ruby examples use only the standard library and were run with Ruby 2.6. The Go examples use only the standard library and were run with Go 1.27. `tests/test_live.py` runs them all again with a key.
 - The coding-agent files were run the same day: Claude Code, Codex 0.180.0 and OpenCode 1.18.10 each answered on a Wafer model, and Aider 0.86.2 and Qwen Code 0.32.0 each wrote the file they were asked for.
 - `tests/test_static.py` needs no key. It runs on every push and once a week, and fails when an example names a model ID that Wafer no longer lists.
 
