@@ -21,6 +21,7 @@ Python:
 - `python/tools_then_structured_output.py` for tool calls first, then JSON that follows a schema
 - `python/reasoning.py` for reasoning effort and reasoning tokens
 - `python/prompt_caching.py` for cached-input usage and cost
+- `python/agent_loop_caching.py` for cached tokens across the steps of an agent loop with tools
 - `python/vision.py` for image input
 - `python/concurrent_requests.py` for many requests at once
 - `python/errors_and_retries.py` for error handling
