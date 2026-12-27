@@ -34,7 +34,7 @@ Frameworks:
 
 - `frameworks/langchain_chat.py`, `frameworks/llamaindex_chat.py`, `frameworks/pydantic_ai_agent.py`, `frameworks/openai_agents_sdk.py`
 - `frameworks/dspy_signature.py`, `frameworks/instructor_extract.py`
-- `frameworks/langgraph_agent.py`, `frameworks/smolagents_agent.py`, `frameworks/haystack_agent.py`, `frameworks/ag2_agent.py`, `frameworks/agno_agent.py`
+- `frameworks/langgraph_agent.py`, `frameworks/smolagents_agent.py`, `frameworks/haystack_agent.py`, `frameworks/ag2_agent.py`, `frameworks/agno_agent.py`, `frameworks/strands_agent.py`
 - `frameworks/crewai_crew.py`, which installs from `frameworks/requirements-crewai.txt` in an environment of its own
 
 TypeScript:

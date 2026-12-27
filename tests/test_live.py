@@ -54,6 +54,7 @@ EXPECT = {
     "frameworks/haystack_agent.py": r"tool call: get_weather\(\{'city': 'Paris'\}\) -> 18C and sunny in Paris\n[\s\S]*18",
     "frameworks/ag2_agent.py": r"18",
     "frameworks/agno_agent.py": r"18",
+    "frameworks/strands_agent.py": r"18",
     "frameworks/crewai_crew.py": r"18",
     "typescript/quickstart.ts": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/streaming.ts": r"10[\s\S]*tokens: \d+ in, \d+ out",

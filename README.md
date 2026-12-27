@@ -70,6 +70,7 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `frameworks/haystack_agent.py`: a Haystack `Agent` with a tool
 - `frameworks/ag2_agent.py`: an AG2 agent that calls a tool
 - `frameworks/agno_agent.py`: an Agno agent that calls a tool
+- `frameworks/strands_agent.py`: a Strands agent that calls a tool
 - `frameworks/crewai_crew.py`: a CrewAI crew of one agent with a tool
 
 ### TypeScript

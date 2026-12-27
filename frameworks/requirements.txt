@@ -9,3 +9,4 @@ smolagents[openai]>=1.26
 haystack-ai>=3.6
 ag2[openai]>=1.4
 agno>=3.3
+strands-agents[openai]>=1.71
