@@ -51,6 +51,7 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `python/vision.py`: send an image to a model that takes one
 - `python/concurrent_requests.py`: a batch job with a cap on how many requests run together
 - `python/errors_and_retries.py`: which errors to retry, and where the request ID is
+- `python/retry_loop.py`: a retry loop of your own that logs the request ID of every try
 - `python/list_models.py`: every model with its limits, features and prices (no key, no packages)
 - `python/anthropic_sdk.py`: the Messages API through the Anthropic SDK
 - `python/responses_api.py`: the Responses API, with a second turn

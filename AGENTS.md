@@ -24,6 +24,7 @@ Python:
 - `python/vision.py` for image input
 - `python/concurrent_requests.py` for many requests at once
 - `python/errors_and_retries.py` for error handling
+- `python/retry_loop.py` for a retry loop of your own that logs each try
 - `python/list_models.py` for model limits, features and prices
 - `python/anthropic_sdk.py` for the Anthropic SDK
 - `python/responses_api.py` for the Responses API
@@ -62,8 +63,8 @@ Running a coding agent on Wafer models:
 - **Each model's features.** The model list gives, per model, the context window (`wafer.context_length`), the output limit (`wafer.max_output_tokens`), tools and image input (`wafer.capabilities`), the reasoning efforts it accepts and its default where one is listed (`wafer.capabilities.reasoning_effort`) and its price per million tokens (`wafer.pricing`). `wafer.capabilities.chat_completions`, `.responses` and `.messages` say what each API accepts for that model, for example `json_schema`, `json_object`, `streaming`, `tool_streaming` and `tools_with_response_format`. Check there before relying on a feature.
 - **Usage on a stream.** Send `"stream_options": {"include_usage": true}` to get a final chunk that carries `usage`.
 - **Prompt caching is automatic.** There is no `cache_control` to send. Cached tokens are reported in `usage.prompt_tokens_details.cached_tokens` and bill at the model's cache-read price. Keep the stable part of the prompt first.
-- **Retries.** Retry a `429` and any `5xx` after the `Retry-After` delay, with a cap on attempts. The OpenAI and Anthropic SDKs do this by default. Do not retry another `4xx` unchanged; branch on `error.code`. The docs' error page says a busy model answers `429` with `Retry-After` in seconds, and lists every code: https://docs.wafer.ai/serverless/errors.md
-- **Request ID.** It is in the `x-request-id` response header. Log it. An SDK's built-in retries do not show the ID of a try that failed; to log each one, set `max_retries=0` and retry in your own loop.
+- **Retries.** Retry a `429` and any `5xx` after the `Retry-After` delay, with a cap on attempts. When the response carries no `Retry-After`, wait with a delay that doubles. The OpenAI and Anthropic SDKs do this by default. Do not retry another `4xx` unchanged; branch on `error.code`. The docs' error page says a busy model answers `429` with `Retry-After` in seconds, and lists every code: https://docs.wafer.ai/serverless/errors.md
+- **Request ID.** It is in the `x-request-id` response header. Log it. An SDK's built-in retries do not show the ID of a try that failed; to log each one, set `max_retries=0` and retry in your own loop: `python/retry_loop.py`.
 - **Responses API.** It is stateless: `previous_response_id` is not available, so send the whole conversation in `input`.
 - **Messages API usage.** `usage.input_tokens` counts every prompt token, cached ones included.
 
