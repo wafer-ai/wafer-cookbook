@@ -7,6 +7,11 @@ Tool definitions count: they are part of the prompt. There is nothing to send to
 on. A hit is likely, not certain, so this prints what each step reports in
 `usage.prompt_tokens_details.cached_tokens`.
 
+The first line printed is the size of the first request without the tool list. The cached
+count of a step is larger than that, which shows the tool list itself came from the cache.
+When nothing has been sent yet there is nothing to reuse, so the first step of a first run
+reports 0.
+
 To keep the hits coming, do not change the system prompt or the order of the tools between
 steps, and add new messages at the end.
 
@@ -36,7 +41,7 @@ RECORDS = {
 KINDS = ("order", "shipment", "carrier", "customer", "invoice", "refund", "warehouse", "product", "coupon",
          "subscription", "ticket", "address")
 
-# One lookup tool per kind of record. Agents often carry a list this long or longer.
+# One lookup tool per kind of record, each with the fields a real one would describe.
 TOOLS = [{
     "type": "function",
     "function": {
@@ -66,6 +71,11 @@ messages = [
     {"role": "user", "content": "Order A-1042 has not arrived. Which carrier has it, and where was it last seen?"},
 ]
 steps = prompt_total = cached_total = 0
+
+# The same first request without the tools, to show how much of the prompt the tool list is.
+# A cached count above this number can only come from the tool list.
+bare = client.chat.completions.create(model=MODEL, messages=messages, reasoning_effort="none", max_tokens=1)
+print("without the tool list the first request is %d prompt tokens" % bare.usage.prompt_tokens)
 
 for _ in range(8):   # a cap on steps, so a run cannot loop forever
     # reasoning_effort is left out on purpose: the model decides when to call a tool at its default effort.
