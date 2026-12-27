@@ -45,6 +45,10 @@ curl:
 
 - `curl/quickstart.sh`, `curl/streaming.sh`, `curl/messages.sh`, `curl/list-models.sh`
 
+Ruby, standard library only:
+
+- `ruby/quickstart.rb`, `ruby/streaming.rb`
+
 Running a coding agent on Wafer models:
 
 - `coding-agents/claude-code.sh`, `coding-agents/codex-wafer.config.toml`, `coding-agents/opencode.sh`, `coding-agents/aider.sh`, `coding-agents/qwen-code.sh`

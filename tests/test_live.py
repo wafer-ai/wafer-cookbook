@@ -62,6 +62,8 @@ EXPECT = {
     "typescript/structured-output.ts": r"company: Northwind Traders, amount: 482\.50, items: 2",
     "typescript/vercel-ai-sdk.ts": r"(?i)ready[\s\S]*18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",
     "typescript/mastra-agent.ts": r"18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",
+    "ruby/quickstart.rb": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
+    "ruby/streaming.rb": r"10[\s\S]*tokens: \d+ in, \d+ out",
     "curl/quickstart.sh": r'(?i)"content": ?"ready',
     "curl/streaming.sh": r'"usage": ?\{"prompt_tokens": ?\d+[\s\S]*data: \[DONE\]',
     "curl/messages.sh": r'"type": ?"message"[\s\S]*"stop_reason": ?"end_turn"',
@@ -82,6 +84,8 @@ def command(path):
         return [os.path.abspath(os.environ[OWN_PYTHON[path]]) if path in OWN_PYTHON else sys.executable, path]
     if path.endswith(".ts"):
         return [TSX, os.path.basename(path)]
+    if path.endswith(".rb"):
+        return ["ruby", path]
     return ["bash", path]
 
 

@@ -12,7 +12,7 @@ import unittest
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOLDERS = ("python", "frameworks", "typescript", "curl", "coding-agents")
+FOLDERS = ("python", "frameworks", "typescript", "curl", "ruby", "coding-agents")
 NOT_EXAMPLES = {"requirements.txt", "requirements-crewai.txt", "package.json", "package-lock.json", "tsconfig.json"}
 MODELS_URL = "https://pass.wafer.ai/v1/models"
 MODEL_ID = re.compile(r"\b(?:GLM|Kimi|DeepSeek|Qwen)[0-9.]*-[A-Za-z0-9.-]*[A-Za-z0-9]")
