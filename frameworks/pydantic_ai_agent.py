@@ -10,13 +10,13 @@ import os
 from pydantic import BaseModel
 from pydantic_ai import Agent
 from pydantic_ai.models.openai import OpenAIChatModel
-from pydantic_ai.providers.openai import OpenAIProvider
+from pydantic_ai.providers.openai_compatible import OpenAICompatibleProvider
 
 MODEL = "Kimi-K3.1-Pro"
 
 model = OpenAIChatModel(
     MODEL,
-    provider=OpenAIProvider(base_url="https://pass.wafer.ai/v1", api_key=os.environ["WAFER_API_KEY"]),
+    provider=OpenAICompatibleProvider("wafer", base_url="https://pass.wafer.ai/v1", api_key=os.environ["WAFER_API_KEY"]),
 )
 
 

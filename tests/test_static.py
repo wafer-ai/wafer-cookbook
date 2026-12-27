@@ -91,6 +91,11 @@ class StaticTest(unittest.TestCase):
                      "https://docs.wafer.ai/llms.txt"):
             self.assertIn(fact, text, fact)
 
+    def test_the_pydantic_ai_example_uses_the_provider_made_for_compatible_apis(self):
+        text = read("frameworks", "pydantic_ai_agent.py")
+        self.assertIn('OpenAICompatibleProvider("wafer", base_url="https://pass.wafer.ai/v1"', text)
+        self.assertNotIn("OpenAIProvider(", text)
+
 
 NOT_EXAMPLE_PATHS = {folder + "/" + name for folder in FOLDERS for name in NOT_EXAMPLES}
 
