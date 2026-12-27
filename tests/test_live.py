@@ -28,7 +28,7 @@ EXPECT = {
     "python/tool_calling.py": r"tool call: get_weather\(.*Paris[\s\S]*tool call: get_weather\(.*Tokyo[\s\S]*18[\s\S]*24|"
                               r"tool call: get_weather\(.*Tokyo[\s\S]*tool call: get_weather\(.*Paris[\s\S]*(18[\s\S]*24|24[\s\S]*18)",
     "python/structured_output.py": r"company: Northwind Traders, amount: 482\.50, items: 2",
-    "python/tools_then_structured_output.py": r"tool call: lookup_order\(.*A-1042[\s\S]*\"category\": \"delivery\"[\s\S]*\"category\": \"billing\"",
+    "python/tools_then_structured_output.py": r"tool call: lookup_order\(.*A-1042[\s\S]*\{\"summary\": \"[^\n]*\"category\": \"delivery\"[\s\S]*\{\"summary\": \"[^\n]*\"category\": \"billing\"",
     "python/reasoning.py": r"effort=none[\s\S]*effort=high\n  reasoning: [1-9]\d* characters, [1-9]\d* tokens[\s\S]*0?\.05|5 cents",
     "python/prompt_caching.py": r"per million tokens: input \$[\d.]+, cached input \$[\d.]+, output \$[\d.]+(\nprompt \d+ tokens, \d+ cached \| cost \$[\d.]+, without the cache \$[\d.]+ \| .*){3}",
     "python/agent_loop_caching.py": r"without the tool list the first request is \d+ prompt tokens\n"

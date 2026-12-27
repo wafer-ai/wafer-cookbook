@@ -34,16 +34,22 @@ TOOLS = [{
     },
 }]
 
+# The summary comes before the category, so the model has put the ticket in its own words before it picks a value.
 SCHEMA = {
     "type": "object",
     "properties": {
+        "summary": {"type": "string"},
         "category": {"type": "string", "enum": ["delivery", "billing", "praise", "other"]},
         "urgent": {"type": "boolean"},
-        "summary": {"type": "string"},
     },
-    "required": ["category", "urgent", "summary"],
+    "required": ["summary", "category", "urgent"],
     "additionalProperties": False,
 }
+
+# The prompt describes the fields and names the categories: the schema shapes the reply, the prompt tells the model what goes in it.
+SYSTEM = ("You triage support tickets. Look up any order number a ticket mentions before you answer. "
+          "The answer is a one-sentence summary, a category (delivery, billing, praise or other) "
+          "and whether the ticket is urgent.")
 
 TICKETS = [
     "My order A-1042 was due Monday and still has not arrived. I need it by Thursday.",
@@ -68,7 +74,7 @@ def run_tool(name, arguments):
 
 def triage(ticket):
     messages = [
-        {"role": "system", "content": "You triage support tickets. Look up any order number a ticket mentions before you answer."},
+        {"role": "system", "content": SYSTEM},
         {"role": "user", "content": ticket},
     ]
 
