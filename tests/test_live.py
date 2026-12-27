@@ -57,6 +57,7 @@ EXPECT = {
     "typescript/tool-calling.ts": r"tool call: get_weather\([\s\S]*tool call: get_weather\([\s\S]*18[\s\S]*24|tool call: get_weather\([\s\S]*24[\s\S]*18",
     "typescript/structured-output.ts": r"company: Northwind Traders, amount: 482\.50, items: 2",
     "typescript/vercel-ai-sdk.ts": r"(?i)ready[\s\S]*18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",
+    "typescript/mastra-agent.ts": r"18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",
     "curl/quickstart.sh": r'(?i)"content": ?"ready',
     "curl/streaming.sh": r'"usage": ?\{"prompt_tokens": ?\d+[\s\S]*data: \[DONE\]',
     "curl/messages.sh": r'"type": ?"message"[\s\S]*"stop_reason": ?"end_turn"',
@@ -65,10 +66,10 @@ EXPECT = {
 NOT_RUN = {"coding-agents/claude-code.sh", "coding-agents/codex-wafer.config.toml", "coding-agents/opencode.sh"}
 # example -> the environment variable that names the Python it runs with, when that is not this one
 OWN_PYTHON = {"frameworks/crewai_crew.py": "CREWAI_PYTHON"}
-# Haystack, Agno and CrewAI send usage telemetry unless these are set. The examples leave each library as it
-# ships; the runs here switch the telemetry off.
+# Haystack, Agno, CrewAI and Mastra send usage telemetry unless these are set. The examples leave each library as
+# it ships; the runs here switch the telemetry off.
 QUIET = {"HAYSTACK_TELEMETRY_ENABLED": "False", "AGNO_TELEMETRY": "false", "OTEL_SDK_DISABLED": "true",
-         "CREWAI_TRACING_ENABLED": "false"}
+         "CREWAI_TRACING_ENABLED": "false", "MASTRA_TELEMETRY_DISABLED": "1"}
 
 
 def command(path):

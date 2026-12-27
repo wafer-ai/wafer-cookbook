@@ -79,6 +79,7 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `typescript/tool-calling.ts`: the whole tool-calling loop
 - `typescript/structured-output.ts`: a reply that follows a Zod schema
 - `typescript/vercel-ai-sdk.ts`: the Vercel AI SDK, text and a tool call
+- `typescript/mastra-agent.ts`: a Mastra agent that calls a tool
 
 ### curl
 

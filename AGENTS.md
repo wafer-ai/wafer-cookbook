@@ -38,7 +38,7 @@ Frameworks:
 
 TypeScript:
 
-- `typescript/quickstart.ts`, `typescript/streaming.ts`, `typescript/fetch-streaming.ts`, `typescript/tool-calling.ts`, `typescript/structured-output.ts`, `typescript/vercel-ai-sdk.ts`
+- `typescript/quickstart.ts`, `typescript/streaming.ts`, `typescript/fetch-streaming.ts`, `typescript/tool-calling.ts`, `typescript/structured-output.ts`, `typescript/vercel-ai-sdk.ts`, `typescript/mastra-agent.ts`
 
 curl:
 
