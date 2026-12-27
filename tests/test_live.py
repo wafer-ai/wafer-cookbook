@@ -38,6 +38,8 @@ EXPECT = {
     "frameworks/llamaindex_chat.py": r"(?i)retriev",
     "frameworks/pydantic_ai_agent.py": r"city='Paris' temperature_c=18 advice=",
     "frameworks/openai_agents_sdk.py": r"18",
+    "frameworks/dspy_signature.py": r"category: delivery, urgent: True",
+    "frameworks/instructor_extract.py": r"company: Northwind Traders, amount: 482\.50, items: 2",
     "typescript/quickstart.ts": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/streaming.ts": r"10[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/tool-calling.ts": r"tool call: get_weather\([\s\S]*tool call: get_weather\([\s\S]*18[\s\S]*24|tool call: get_weather\([\s\S]*24[\s\S]*18",

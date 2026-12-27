@@ -61,6 +61,8 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `frameworks/llamaindex_chat.py`: LlamaIndex `OpenAILike`
 - `frameworks/pydantic_ai_agent.py`: a Pydantic AI agent with a tool and a typed result
 - `frameworks/openai_agents_sdk.py`: an OpenAI Agents SDK agent that calls a tool
+- `frameworks/dspy_signature.py`: a DSPy signature with typed output fields
+- `frameworks/instructor_extract.py`: Instructor, a Pydantic model filled from text
 
 ### TypeScript
 

@@ -31,6 +31,7 @@ Python:
 Frameworks:
 
 - `frameworks/langchain_chat.py`, `frameworks/llamaindex_chat.py`, `frameworks/pydantic_ai_agent.py`, `frameworks/openai_agents_sdk.py`
+- `frameworks/dspy_signature.py`, `frameworks/instructor_extract.py`
 
 TypeScript:
 

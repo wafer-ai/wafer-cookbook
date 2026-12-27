@@ -2,3 +2,5 @@ langchain-openai>=1.8
 llama-index-llms-openai-like>=0.9
 pydantic-ai-slim[openai]>=2.84
 openai-agents>=0.30
+dspy>=3.5
+instructor>=1.18
