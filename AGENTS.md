@@ -79,5 +79,5 @@ Running a coding agent on Wafer models:
 
 - Each runnable example names its model once, on a `MODEL` line, and reads the key from `WAFER_API_KEY`.
 - Add the new file to the lists in `README.md` and in this file. `python -m unittest tests.test_static` checks both, and checks that every model ID is one Wafer lists today. It needs no key.
-- Run the example against the live API before you propose it: `WAFER_API_KEY=... python -m unittest tests.test_live` runs them all.
+- Run the example against the live API before you propose it: `WAFER_API_KEY=... python -m unittest tests.test_live` runs them all. The CrewAI example runs in an environment of its own; the top of `tests/test_live.py` says how.
 - Write only what you ran. Do not state a price, a speed or a limit here; link to the page that holds it.
