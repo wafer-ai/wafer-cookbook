@@ -47,7 +47,7 @@ curl:
 
 Running a coding agent on Wafer models:
 
-- `coding-agents/claude-code.sh`, `coding-agents/codex-wafer.config.toml`, `coding-agents/opencode.sh`
+- `coding-agents/claude-code.sh`, `coding-agents/codex-wafer.config.toml`, `coding-agents/opencode.sh`, `coding-agents/aider.sh`, `coding-agents/qwen-code.sh`
 
 ## Choosing a model
 

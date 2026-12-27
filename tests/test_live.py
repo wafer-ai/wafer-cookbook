@@ -10,7 +10,7 @@ CrewAI needs an earlier major version of the OpenAI SDK than the other examples,
 Python that CREWAI_PYTHON names.
 
 Each example must exit with status 0 and print what it is meant to print.
-The two coding-agent launchers and the Codex profile are not run here: they start an interactive agent.
+The coding-agent launchers and the Codex profile are not run here: they start an interactive agent.
 """
 import os
 import re
@@ -66,7 +66,8 @@ EXPECT = {
     "curl/messages.sh": r'"type": ?"message"[\s\S]*"stop_reason": ?"end_turn"',
     "curl/list-models.sh": r"All model IDs:[\s\S]*GLM-5\.3[\s\S]*Models that take tool calls[\s\S]*Kimi-K3\.1-Pro[\s\S]*Models that take images",
 }
-NOT_RUN = {"coding-agents/claude-code.sh", "coding-agents/codex-wafer.config.toml", "coding-agents/opencode.sh"}
+NOT_RUN = {"coding-agents/claude-code.sh", "coding-agents/codex-wafer.config.toml", "coding-agents/opencode.sh",
+           "coding-agents/aider.sh", "coding-agents/qwen-code.sh"}
 # example -> the environment variable that names the Python it runs with, when that is not this one
 OWN_PYTHON = {"frameworks/crewai_crew.py": "CREWAI_PYTHON"}
 # Haystack, Agno, CrewAI and Mastra send usage telemetry unless these are set. The examples leave each library as

@@ -94,6 +94,8 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `coding-agents/claude-code.sh`: the environment variables that run Claude Code on Wafer models
 - `coding-agents/codex-wafer.config.toml`: a Codex profile for Wafer
 - `coding-agents/opencode.sh`: OpenCode, where Wafer is already in the provider catalog
+- `coding-agents/aider.sh`: Aider, through its OpenAI-compatible settings
+- `coding-agents/qwen-code.sh`: the environment variables that run Qwen Code on Wafer models
 
 ## Run them
 
@@ -130,7 +132,7 @@ bash curl/quickstart.sh
 ## How these are checked
 
 - Every example was run against the live API on December 27, 2026, with the package versions in `python/requirements.txt`, `frameworks/requirements.txt`, `frameworks/requirements-crewai.txt` and `typescript/package.json`. `tests/test_live.py` runs them all again with a key.
-- The three coding-agent files were run the same day: Claude Code, Codex 0.180.0 and OpenCode 1.18.10 each answered on a Wafer model.
+- The coding-agent files were run the same day: Claude Code, Codex 0.180.0 and OpenCode 1.18.10 each answered on a Wafer model, and Aider 0.86.2 and Qwen Code 0.32.0 each wrote the file they were asked for.
 - `tests/test_static.py` needs no key. It runs on every push and once a week, and fails when an example names a model ID that Wafer no longer lists.
 
 ## Links
