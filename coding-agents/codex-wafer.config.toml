@@ -1,0 +1,21 @@
+# Run Codex on Wafer models.
+#
+# Save this file as ~/.codex/wafer.config.toml, set WAFER_API_KEY, then start Codex with the
+# profile and a model ID:
+#
+#   export WAFER_API_KEY="<YOUR_WAFER_API_KEY>"
+#   codex -p wafer -m GLM-5.3
+#
+# Codex speaks the Responses API, which Wafer serves at https://pass.wafer.ai/v1/responses.
+# Its built-in web search is a hosted tool that this API does not run, so it is switched off.
+# On a Wafer model Codex runs commands and edits files; it does not call MCP server tools.
+# Details: https://docs.wafer.ai/serverless/coding-agents
+
+model_provider = "wafer"
+web_search = "disabled"
+
+[model_providers.wafer]
+name = "Wafer"
+base_url = "https://pass.wafer.ai/v1"
+env_key = "WAFER_API_KEY"
+wire_api = "responses"

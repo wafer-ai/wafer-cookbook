@@ -1,0 +1,32 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Examples name real model IDs, read the key from the environment, and are listed
+        run: python -m unittest tests.test_static
+      - name: Python examples compile
+        run: python -m compileall -q python frameworks tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: TypeScript examples type-check
+        working-directory: typescript
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck

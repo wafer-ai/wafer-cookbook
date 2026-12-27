@@ -1,0 +1,28 @@
+{
+  "name": "wafer-cookbook-typescript",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript examples for Wafer's OpenAI-compatible API at https://pass.wafer.ai/v1",
+  "scripts": {
+    "quickstart": "tsx quickstart.ts",
+    "streaming": "tsx streaming.ts",
+    "tool-calling": "tsx tool-calling.ts",
+    "structured-output": "tsx structured-output.ts",
+    "vercel-ai-sdk": "tsx vercel-ai-sdk.ts",
+    "typecheck": "tsc -p ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "ai": "^7.1.21",
+    "openai": "^7.82.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

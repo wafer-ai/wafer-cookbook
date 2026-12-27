@@ -1,0 +1,85 @@
+"""Runs every example against the live API. Needs WAFER_API_KEY and the packages the examples use.
+
+Run:
+    pip install -r python/requirements.txt -r frameworks/requirements.txt
+    (cd typescript && npm install)
+    WAFER_API_KEY=... python -m unittest tests.test_live
+
+Each example must exit with status 0 and print what it is meant to print.
+The two coding-agent launchers and the Codex profile are not run here: they start an interactive agent.
+"""
+import os
+import re
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TSX = os.path.join(ROOT, "typescript", "node_modules", ".bin", "tsx")
+
+# example -> a pattern its output must contain
+EXPECT = {
+    "python/quickstart.py": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
+    "python/streaming.py": r"10[\s\S]*tokens: \d+ in, \d+ out",
+    "python/tool_calling.py": r"tool call: get_weather\(.*Paris[\s\S]*tool call: get_weather\(.*Tokyo[\s\S]*18[\s\S]*24|"
+                              r"tool call: get_weather\(.*Tokyo[\s\S]*tool call: get_weather\(.*Paris[\s\S]*(18[\s\S]*24|24[\s\S]*18)",
+    "python/structured_output.py": r"company: Northwind Traders, amount: 482\.50, items: 2",
+    "python/tools_then_structured_output.py": r"tool call: lookup_order\(.*A-1042[\s\S]*\"category\": \"delivery\"[\s\S]*\"category\": \"billing\"",
+    "python/reasoning.py": r"effort=none[\s\S]*effort=high\n  reasoning: [1-9]\d* characters, [1-9]\d* tokens[\s\S]*0?\.05|5 cents",
+    "python/prompt_caching.py": r"per million tokens: input \$[\d.]+, cached input \$[\d.]+, output \$[\d.]+(\nprompt \d+ tokens, \d+ cached \| cost \$[\d.]+, without the cache \$[\d.]+ \| .*){3}",
+    "python/vision.py": r"(?i)left[\s\S]*red[\s\S]*blue|red[\s\S]*left[\s\S]*blue",
+    "python/concurrent_requests.py": r"positive +Arrived two days early[\s\S]*negative +The box was crushed[\s\S]*12 requests, \d+ tokens in, \d+ tokens out",
+    "python/errors_and_retries.py": r"(?i)ok: ready \(request id [0-9a-f-]{8,}\)\nstatus 404, code model_not_found, request id [0-9a-f-]{8,}",
+    "python/list_models.py": r"GLM-5\.3\n  context [\d,]+ tokens, tools yes, images (yes|no)\n  reasoning efforts: .+\n  per million tokens: input \$[\d.]+, cached input \$[\d.]+, output \$[\d.]+",
+    "python/anthropic_sdk.py": r"\w[\s\S]*tokens: \d+ in, \d+ out, stop reason end_turn",
+    "python/responses_api.py": r"(?i)saturn[\s\S]*tokens: \d+ in, \d+ out",
+    "frameworks/langchain_chat.py": r"(?i)ready[\s\S]*tool call: get_weather\(\{'city': 'Paris'\}\) -> 18C and sunny in Paris",
+    "frameworks/llamaindex_chat.py": r"(?i)retriev",
+    "frameworks/pydantic_ai_agent.py": r"city='Paris' temperature_c=18 advice=",
+    "frameworks/openai_agents_sdk.py": r"18",
+    "typescript/quickstart.ts": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
+    "typescript/streaming.ts": r"10[\s\S]*tokens: \d+ in, \d+ out",
+    "typescript/tool-calling.ts": r"tool call: get_weather\([\s\S]*tool call: get_weather\([\s\S]*18[\s\S]*24|tool call: get_weather\([\s\S]*24[\s\S]*18",
+    "typescript/structured-output.ts": r"company: Northwind Traders, amount: 482\.50, items: 2",
+    "typescript/vercel-ai-sdk.ts": r"(?i)ready[\s\S]*18[\s\S]*steps: [2-5], tokens: \d+ in, \d+ out",
+    "curl/quickstart.sh": r'(?i)"content": ?"ready',
+    "curl/streaming.sh": r'"usage": ?\{"prompt_tokens": ?\d+[\s\S]*data: \[DONE\]',
+    "curl/messages.sh": r'"type": ?"message"[\s\S]*"stop_reason": ?"end_turn"',
+    "curl/list-models.sh": r"All model IDs:[\s\S]*GLM-5\.3[\s\S]*Models that take tool calls[\s\S]*Kimi-K3\.1-Pro[\s\S]*Models that take images",
+}
+NOT_RUN = {"coding-agents/claude-code.sh", "coding-agents/codex-wafer.config.toml", "coding-agents/opencode.sh"}
+
+
+def command(path):
+    if path.endswith(".py"):
+        return [sys.executable, path]
+    if path.endswith(".ts"):
+        return [TSX, os.path.basename(path)]
+    return ["bash", path]
+
+
+def run(path):
+    cwd = os.path.join(ROOT, "typescript") if path.endswith(".ts") else ROOT
+    done = subprocess.run(command(path), cwd=cwd, capture_output=True, text=True, timeout=600)
+    return done.returncode, done.stdout, done.stderr
+
+
+@unittest.skipUnless(os.environ.get("WAFER_API_KEY"), "set WAFER_API_KEY to run the examples against the live API")
+class LiveTest(unittest.TestCase):
+    def test_every_example_is_either_run_here_or_named_as_not_run(self):
+        from tests.test_static import examples
+        self.assertEqual(set(examples()), set(EXPECT) | NOT_RUN)
+
+    def test_every_example_runs_and_prints_what_it_should(self):
+        only = os.environ.get("ONLY")
+        for path, pattern in sorted(EXPECT.items()):
+            if only and only not in path:
+                continue
+            with self.subTest(example=path):
+                status, out, err = run(path)
+                self.assertEqual(status, 0, "%s exited with %d\n%s\n%s" % (path, status, out[-1500:], err[-1500:]))
+                self.assertRegex(out, pattern, path)
+
+
+if __name__ == "__main__":
+    unittest.main()
