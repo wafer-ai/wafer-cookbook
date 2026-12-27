@@ -3,7 +3,11 @@
 Run:
     pip install -r python/requirements.txt -r frameworks/requirements.txt
     (cd typescript && npm install)
-    WAFER_API_KEY=... python -m unittest tests.test_live
+    python -m venv .venv-crewai && .venv-crewai/bin/pip install -r frameworks/requirements-crewai.txt
+    WAFER_API_KEY=... CREWAI_PYTHON=.venv-crewai/bin/python python -m unittest tests.test_live
+
+CrewAI needs an earlier major version of the OpenAI SDK than the other examples, so its example runs with the
+Python that CREWAI_PYTHON names.
 
 Each example must exit with status 0 and print what it is meant to print.
 The two coding-agent launchers and the Codex profile are not run here: they start an interactive agent.
@@ -45,6 +49,7 @@ EXPECT = {
     "frameworks/haystack_agent.py": r"tool call: get_weather\(\{'city': 'Paris'\}\) -> 18C and sunny in Paris\n[\s\S]*18",
     "frameworks/ag2_agent.py": r"18",
     "frameworks/agno_agent.py": r"18",
+    "frameworks/crewai_crew.py": r"18",
     "typescript/quickstart.ts": r"(?i)ready[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/streaming.ts": r"10[\s\S]*tokens: \d+ in, \d+ out",
     "typescript/tool-calling.ts": r"tool call: get_weather\([\s\S]*tool call: get_weather\([\s\S]*18[\s\S]*24|tool call: get_weather\([\s\S]*24[\s\S]*18",
@@ -56,14 +61,17 @@ EXPECT = {
     "curl/list-models.sh": r"All model IDs:[\s\S]*GLM-5\.3[\s\S]*Models that take tool calls[\s\S]*Kimi-K3\.1-Pro[\s\S]*Models that take images",
 }
 NOT_RUN = {"coding-agents/claude-code.sh", "coding-agents/codex-wafer.config.toml", "coding-agents/opencode.sh"}
-# Haystack and Agno send usage telemetry unless these are set. The examples leave each library as it ships;
-# the runs here switch the telemetry off.
-QUIET = {"HAYSTACK_TELEMETRY_ENABLED": "False", "AGNO_TELEMETRY": "false"}
+# example -> the environment variable that names the Python it runs with, when that is not this one
+OWN_PYTHON = {"frameworks/crewai_crew.py": "CREWAI_PYTHON"}
+# Haystack, Agno and CrewAI send usage telemetry unless these are set. The examples leave each library as it
+# ships; the runs here switch the telemetry off.
+QUIET = {"HAYSTACK_TELEMETRY_ENABLED": "False", "AGNO_TELEMETRY": "false", "OTEL_SDK_DISABLED": "true",
+         "CREWAI_TRACING_ENABLED": "false"}
 
 
 def command(path):
     if path.endswith(".py"):
-        return [sys.executable, path]
+        return [os.path.abspath(os.environ[OWN_PYTHON[path]]) if path in OWN_PYTHON else sys.executable, path]
     if path.endswith(".ts"):
         return [TSX, os.path.basename(path)]
     return ["bash", path]
@@ -87,6 +95,8 @@ class LiveTest(unittest.TestCase):
             if only and only not in path:
                 continue
             with self.subTest(example=path):
+                if path in OWN_PYTHON and not os.environ.get(OWN_PYTHON[path]):
+                    self.fail("%s runs in its own environment: set %s to its Python" % (path, OWN_PYTHON[path]))
                 status, out, err = run(path)
                 self.assertEqual(status, 0, "%s exited with %d\n%s\n%s" % (path, status, out[-1500:], err[-1500:]))
                 self.assertRegex(out, pattern, path)

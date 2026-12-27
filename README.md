@@ -68,6 +68,7 @@ Every file runs as it is. Each one names its model on a single `MODEL` line, so 
 - `frameworks/haystack_agent.py`: a Haystack `Agent` with a tool
 - `frameworks/ag2_agent.py`: an AG2 agent that calls a tool
 - `frameworks/agno_agent.py`: an Agno agent that calls a tool
+- `frameworks/crewai_crew.py`: a CrewAI crew of one agent with a tool
 
 ### TypeScript
 
@@ -103,6 +104,10 @@ python python/quickstart.py
 pip install -r frameworks/requirements.txt
 python frameworks/langchain_chat.py
 
+# CrewAI, in an environment of its own
+pip install -r frameworks/requirements-crewai.txt
+python frameworks/crewai_crew.py
+
 # TypeScript (Node 22 or later)
 cd typescript && npm install && npx tsx quickstart.ts
 
@@ -120,7 +125,7 @@ bash curl/quickstart.sh
 
 ## How these are checked
 
-- Every example was run against the live API on December 27, 2026, with the package versions in `python/requirements.txt`, `frameworks/requirements.txt` and `typescript/package.json`. `tests/test_live.py` runs them all again with a key.
+- Every example was run against the live API on December 27, 2026, with the package versions in `python/requirements.txt`, `frameworks/requirements.txt`, `frameworks/requirements-crewai.txt` and `typescript/package.json`. `tests/test_live.py` runs them all again with a key.
 - The three coding-agent files were run the same day: Claude Code, Codex 0.180.0 and OpenCode 1.18.10 each answered on a Wafer model.
 - `tests/test_static.py` needs no key. It runs on every push and once a week, and fails when an example names a model ID that Wafer no longer lists.
 
